@@ -1,56 +1,34 @@
 Team: Deskora Squad
 
-## Azize
-Role: Frontend & Integration
-Feature: Unified Omnichannel Inbox
+# Deskora Version 0
 
-# Deskora
+Deskora is a locally runnable Sprint 1 customer support workspace. This Version 0 includes company registration, monthly plan selection, a shared inbox, agent accounts, bilingual message composition, and simulated WhatsApp, Email, and Telegram intake.
 
-Deskora منصة B2B لدعم العملاء (Customer Support Help Desk) تساعد الشركات على إدارة محادثات الدعم النصية من قنوات متعددة عبر صندوق وارد موحد. يجمع المنتج المحادثات وسياق العميل وأدوات تنظيم عمل فريق الدعم، مع حماية بيانات كل شركة وإتاحة الرد بالعربية والإنجليزية.
+## Run locally
 
-## رؤية المنتج
+Requires Python 3.10 or newer.
 
-تمكين فرق دعم الشركات من رؤية الرسائل الواردة في مكان واحد، وتحديد ما يحتاج إلى اهتمام أولاً، والتعاون داخلياً، ثم الرد على العميل من القناة المناسبة. صُممت Deskora كمساحة عمل متعددة الشركات؛ لكل شركة موظفوها ومحادثاتها وإعداداتها المنفصلة.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python app.py
+```
 
-## ميزات Sprint 1 — MVP
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000). On macOS or Linux, activate the environment with `source .venv/bin/activate` instead.
 
-- **تسجيل الشركات:** إنشاء مساحة عمل مستقلة لكل شركة.
-- **إدارة فريق الدعم:** إنشاء/دعوة حسابات الموظفين، إدارة وصولهم، وتطبيق أدوار مسؤول الشركة وموظف الدعم.
-- **صندوق وارد موحد:** جمع المحادثات النصية من WhatsApp وEmail وTelegram في قائمة واحدة، مع بيان القناة والعميل وسياق المحادثة.
-- **ردود ثنائية اللغة:** قراءة الرسائل وكتابة الردود النصية بالعربية والإنجليزية، مع واجهة تدعم RTL وLTR.
-- **الفرز والأولوية:** تصفية المحادثات حسب القناة والحالة والأولوية، وتحديد الأولوية وفرز الوارد لتسهيل التعامل مع ضغط الرسائل.
-- **ملاحظات داخلية:** إضافة ملاحظات للفريق داخل المحادثة، منفصلة بوضوح عن الرسائل التي تصل إلى العميل.
+The SQLite database and locally generated session key are created in `instance/` on first run. Keep this folder to retain local accounts and conversations. Set `DESKORA_DB` to change the database path, `DESKORA_SECRET` to supply a session secret, or `PORT` to change the port. Do not use the development defaults for a public deployment.
 
-### حدود MVP
+## First use
 
-يدعم Sprint 1 سير عمل نصياً فقط. لا يشمل المكالمات الصوتية أو التسجيل أو التفريغ الصوتي. يتطلب ربط WhatsApp وEmail وTelegram إعدادات وحسابات مزوّدي الخدمة المناسبة؛ وجود القناة في المنتج لا يعني أن اعتمادها قد أُعدّ تلقائياً.
+Create a company workspace from the registration page. The first account is the company admin. An admin can create agent accounts on the Team page; each user signs in with the email and password set for them. Registration seeds sample conversations so the inbox is ready to explore. Use Channels to add more simulated messages.
 
-## الأدوار
+Plan labels and monthly prices are illustrative demo values. Messages sent from the inbox are saved as replies in the local database. Channel simulators do not connect to external providers or deliver messages. Provider setup, final plan limits and pricing, reassignment rules, and attachment support are not implemented in this version.
 
-- **مسؤول الشركة:** يدير إعدادات مساحة الشركة وأعضاء الفريق وصلاحياتهم، ويصل إلى المحادثات وفق سياسة الشركة.
-- **موظف الدعم:** يراجع المحادثات ويرد عليها ويحدّث حالتها وأولويتها ويضيف ملاحظات داخلية ضمن الصلاحيات الممنوحة.
+## Included
 
-تُفرض الصلاحيات وعزلة بيانات الشركات على الخادم، وليس على الواجهة وحدها.
-
-## مبادئ المنتج والبيانات
-
-- بيانات الشركات ومستخدميها ومحادثاتها معزولة عن بعضها.
-- الرسالة الصادرة للعميل والملاحظة الداخلية نوعان مختلفان؛ الملاحظات لا تُرسل إلى القنوات الخارجية.
-- تُعرض القناة وحالة المحادثة وأولويتها بوضوح لمساعدة الفريق على تنظيم الوارد.
-- تُعامل رسائل القنوات والأحداث الخارجية كمدخلات غير موثوقة، وتُراعى إعادة التسليم وأخطاء المزوّد.
-- لا توضع أسرار التكامل أو بيانات الاعتماد في الشيفرة أو هذا الملف.
-
-## التقنية والتشغيل
-
-المستودع لا يحدد حالياً إطار عمل أو أوامر تثبيت وتشغيل. عند إضافة التطبيق، تُوثق هنا التقنية المعتمدة ومتطلبات البيئة وأوامر التطوير والبناء والاختبار وإعداد موصلات القنوات، بدلاً من افتراضها مسبقاً. راجع [AGENTS.md](AGENTS.md) للتعليمات البرمجية التفصيلية ومعايير تنفيذ Sprint 1.
-
-## خارطة Sprint 1
-
-1. تسجيل الشركة وعزل مساحة العمل.
-2. حسابات موظفي الدعم والأدوار والصلاحيات.
-3. نموذج المحادثة والرسائل النصية وصندوق الوارد الموحد.
-4. تكاملات استقبال وإرسال WhatsApp وEmail وTelegram.
-5. واجهة عربية/إنجليزية تدعم RTL/LTR.
-6. تصفية وفرز وأولوية للمحادثات.
-7. ملاحظات داخلية منفصلة عن رسائل العميل.
-8. توثيق الإعدادات والتحقق من صلاحيات الوصول وسلوك القنوات.
+- Flask server-rendered web app with SQLite persistence.
+- Company-scoped users, subscriptions, conversations, and messages.
+- Admin and agent roles, password hashing, session protection, and CSRF checks on forms.
+- Inbox filtering, status and priority updates, internal notes, and simulated replies.
+- Responsive Arabic/English direction toggle and mobile-friendly layouts.
