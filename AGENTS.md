@@ -12,6 +12,7 @@
 
 1. Start the API in a terminal: `node server.js`. It listens at `http://localhost:3001`.
 2. In a second terminal, start the frontend: `npm run dev`.
+   - If PowerShell reports that running scripts is disabled when you run this command, use `npm.cmd run dev` instead.
 3. Open the local URL printed by Vite. Stop either process with `Ctrl+C` in its terminal.
 
 ### Check changes
