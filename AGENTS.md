@@ -314,3 +314,43 @@ The project is currently in its initial development stage.
 
 Features and requirements described in this document represent the planned product specifications, not necessarily completed functionality.
 
+---
+
+## 15. How to Run and Check Locally
+
+### Prerequisites
+
+- Install Node.js and npm. The frontend uses Vite, React, and TypeScript; the local API uses Node.js built-in modules.
+- Run commands from the repository root, where `package.json` and `server.js` are located.
+
+### Install and Run
+
+1. Install JavaScript dependencies once with `npm install` (or `npm ci` to install exactly from the lockfile).
+2. In a terminal at the repository root, start the API with `node server.js`. It listens at `http://localhost:3001`.
+3. In a second terminal at the repository root, start the frontend with `npm run dev`. Open the local URL printed by Vite in the terminal.
+4. Stop either process with `Ctrl+C` in its terminal.
+
+### Available Checks
+
+- `npm run build` runs the TypeScript project build and creates the Vite production bundle in `dist/`.
+- There is currently no automated test script in `package.json`. Do not describe the build as a test suite.
+- For a basic API smoke check, with the API running, use PowerShell: `Invoke-RestMethod http://localhost:3001/api/tickets` to list tickets. A valid create request can be checked with `Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/tickets -ContentType 'application/json' -Body '{"subject":"Test issue","description":"Test description"}'`. Creating a ticket changes the local mock data file.
+- The API stores mock ticket data in `tickets.json` beside `server.js` (the repository root). The server creates this file when a ticket is written; it is not the production database. Keep generated/local data out of commits unless the task explicitly requires a fixture.
+
+## 16. Team Workflow
+
+- Work on a task branch, not directly on `main`. Use a descriptive branch name; the repository currently has branches such as `azize` and `docs/nawars-Agents-section`, so follow the team's agreed naming style for new work.
+- Keep commits focused on one task and write a short message describing the change. Do not commit secrets, local environment files, dependencies, or generated build output.
+- Push the task branch and open a Pull Request targeting `main`. Summarize the change and the checks performed, then request review from the other developer before merging.
+- Resolve review feedback on the same branch. Merge only after review and required checks are complete; keep `main` as the shared integration branch.
+- The README identifies Azize as a team member. The branch history includes Nawar's work; confirm the current team roster and reviewer assignments with the project team rather than treating branch names as an authoritative roster.
+
+## 17. Rules for the AI Agent
+
+- Inspect the repository and relevant instructions before proposing or changing code.
+- State a short plan before making non-trivial changes; ask only for product decisions that cannot be established from the repository.
+- Never make task changes directly on `main`; use a task branch.
+- Verify file paths, scripts, and commands in the repository before referring to them. Do not invent files, endpoints, or project conventions.
+- Never guess, print, or commit secrets or credentials. Use documented environment variables and keep local `.env` files out of version control.
+- Keep changes within the requested scope, and report what changed and which checks were actually run.
+
